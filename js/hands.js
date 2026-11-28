@@ -6,6 +6,18 @@ export function mountHands(stationEl) {
 
   const mitten = document.createElement("div");
   mitten.className = "mitten hidden"; // hidden until the mouse moves
+  mitten.setAttribute("aria-hidden", "true");
+
+  const mittenBody = document.createElement("span");
+  mittenBody.className = "mitten-body";
+
+  const mittenSnowflake = document.createElement("span");
+  mittenSnowflake.className = "mitten-snowflake";
+
+  const mittenCuff = document.createElement("span");
+  mittenCuff.className = "mitten-cuff";
+
+  mitten.append(mittenBody, mittenSnowflake, mittenCuff);
 
   stationEl.append(table, mitten);
 
