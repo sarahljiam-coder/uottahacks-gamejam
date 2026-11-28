@@ -42,6 +42,14 @@
             <span class="hud-label">Time</span>
             <strong id="timer-display">00:00</strong>
           </div>
+          <button
+            class="button button-primary hud-exit-button"
+            id="exit-game-button"
+            type="button"
+            aria-label="Exit to main menu"
+          >
+            Exit
+          </button>
         </header>
 
         <div class="play-area">
@@ -72,6 +80,19 @@
           Back to game
         </button>
       </section>
+
+      <dialog class="exit-dialog" id="exit-dialog" aria-labelledby="exit-dialog-title">
+        <h2 id="exit-dialog-title">Exit to the menu?</h2>
+        <p>Your progress on this level will be lost.</p>
+        <div class="dialog-actions">
+          <button class="button button-secondary" id="cancel-exit-button" type="button">
+            Keep playing
+          </button>
+          <button class="button button-primary" id="confirm-exit-button" type="button">
+            Exit to menu
+          </button>
+        </div>
+      </dialog>
     </main>
   </body>
 </html>
