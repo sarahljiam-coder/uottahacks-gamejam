@@ -179,6 +179,23 @@ function closeStationView() {
   gameControls.removeAttribute("aria-hidden");
 }
 
+function exitStation() {
+  if (!stationOpen) {
+    return;
+  }
+
+  closeStationView();
+  worldSession?.resume();
+  worldCanvas.focus();
+}
+
+function handleStationExitKeyDown(event) {
+  if (stationOpen && !exitDialog.open && event.key === "Escape") {
+    event.preventDefault();
+    exitStation();
+  }
+}
+
 function completeStation(station, result) {
   if (!stationOpen) {
     return;
@@ -218,6 +235,18 @@ function enterStation(station) {
     stationRoot,
     (result) => completeStation(station, result),
   );
+
+  const stationCard = stationRoot.querySelector(".station-card");
+  if (!stationCard) {
+    throw new Error(`The ${station.title} station did not render its card.`);
+  }
+
+  const exitStationButton = document.createElement("button");
+  exitStationButton.className = "button button-secondary station-exit-button";
+  exitStationButton.type = "button";
+  exitStationButton.textContent = "Back to map";
+  exitStationButton.addEventListener("click", exitStation);
+  stationCard.prepend(exitStationButton);
 }
 
 function startLevel() {
@@ -269,6 +298,7 @@ function startNextLevel() {
 }
 
 startButton.addEventListener("click", startNewGame);
+window.addEventListener("keydown", handleStationExitKeyDown);
 optionsButton.addEventListener("click", () => showScreen("options"));
 backToMenuButton.addEventListener("click", () => showScreen("start"));
 musicToggleButton.addEventListener("click", () => {
