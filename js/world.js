@@ -69,6 +69,68 @@ const SLEIGH_COLLISION_OFFSETS = [
   { x: 10, y: 84, width: 153, height: 10 },
 ];
 const STATION_INTERACTION_DISTANCE = 32;
+const MAP_DECORATIONS = [
+  {
+    sourceX: 75,
+    sourceY: 98,
+    sourceWidth: 74,
+    sourceHeight: 13,
+    x: 278,
+    y: 40,
+    width: 90,
+    height: 16,
+  },
+  {
+    sourceX: 75,
+    sourceY: 98,
+    sourceWidth: 74,
+    sourceHeight: 13,
+    x: 592,
+    y: 40,
+    width: 90,
+    height: 16,
+  },
+  {
+    sourceX: 4,
+    sourceY: 17,
+    sourceWidth: 42,
+    sourceHeight: 79,
+    x: 34,
+    y: 220,
+    width: 42,
+    height: 79,
+  },
+  {
+    sourceX: 244,
+    sourceY: 28,
+    sourceWidth: 37,
+    sourceHeight: 68,
+    x: 884,
+    y: 224,
+    width: 37,
+    height: 68,
+  },
+  {
+    sourceX: 101,
+    sourceY: 28,
+    sourceWidth: 37,
+    sourceHeight: 68,
+    x: 35,
+    y: 345,
+    width: 37,
+    height: 68,
+  },
+  {
+    sourceX: 147,
+    sourceY: 17,
+    sourceWidth: 42,
+    sourceHeight: 79,
+    x: 880,
+    y: 340,
+    width: 42,
+    height: 79,
+  },
+];
 const COLLIDERS = [
   ...WALLS,
   ...STATIONS.filter((station) => station.id !== "sleigh").map(({ x, y, width, height }) => ({
@@ -390,9 +452,30 @@ function drawStation(context, station) {
   }
 }
 
-function drawWorld(context) {
+function drawMapDecorations(context, spriteSheet) {
+  if (spriteSheet.naturalWidth === 0) {
+    return;
+  }
+
+  for (const decoration of MAP_DECORATIONS) {
+    context.drawImage(
+      spriteSheet,
+      decoration.sourceX,
+      decoration.sourceY,
+      decoration.sourceWidth,
+      decoration.sourceHeight,
+      decoration.x,
+      decoration.y,
+      decoration.width,
+      decoration.height,
+    );
+  }
+}
+
+function drawWorld(context, spriteSheet) {
   drawFloor(context);
   drawWalls(context);
+  drawMapDecorations(context, spriteSheet);
   for (const station of STATIONS) {
     drawStation(context, station);
   }
@@ -415,6 +498,15 @@ export function startWorld(
   }
 
   context.imageSmoothingEnabled = false;
+  const decorationSpriteSheet = new Image();
+  decorationSpriteSheet.addEventListener("error", () => {
+    console.error("Unable to load map decorations from assets/sprites/Xmas_Decorations.png.");
+  });
+  decorationSpriteSheet.src = new URL(
+    "../assets/sprites/Xmas_Decorations.png",
+    import.meta.url,
+  ).href;
+
   const player = createPlayer();
   let animationFrame = 0;
   let previousTime = null;
@@ -469,7 +561,7 @@ export function startWorld(
       setNearbyStation(findNearbyStation());
     }
 
-    drawWorld(context);
+    drawWorld(context, decorationSpriteSheet);
     player.draw(context);
     drawSleighLabel(context, SLEIGH_STATION);
     animationFrame = window.requestAnimationFrame(drawFrame);
