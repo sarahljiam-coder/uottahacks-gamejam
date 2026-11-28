@@ -1,6 +1,7 @@
 import { showScreen } from "./screens.js";
 import { state, storeStationResult } from "./state.js";
 import { startStation } from "./stations/stub.js";
+import { playSoundEffect } from "./audio.js";
 import { createLevelTimer } from "./timer.js";
 import { startWorld } from "./world.js";
 
@@ -19,6 +20,10 @@ const stationPrompt = document.querySelector("#station-prompt");
 const gameControls = document.querySelector("#game-controls");
 const timerDisplay = document.querySelector("#timer-display");
 const LEVEL_CONFIG = { id: 1, timeTarget: 90 };
+const DELIVERY_SOUND_URL = new URL(
+  "../assets/sound_effects/dragon-studio-christmas-twinkle-effect-451850.mp3",
+  import.meta.url,
+).href;
 
 let worldSession = null;
 let stationOpen = false;
@@ -37,6 +42,9 @@ const levelTimer = createLevelTimer(state, LEVEL_CONFIG.timeTarget, (remainingMs
 
 function updateStationPrompt(station) {
   stationPrompt.hidden = station === null;
+  if (station?.id !== "sleigh") {
+    stationPrompt.classList.remove("station-prompt--shake");
+  }
   if (!station) {
     stationPrompt.textContent = "";
   } else if (station.id === "sleigh") {
@@ -52,16 +60,28 @@ function updateStationPrompt(station) {
   }
 }
 
-function hasCorrectGift() {
+stationPrompt.addEventListener("animationend", (event) => {
+  if (event.animationName === "station-prompt-shake") {
+    stationPrompt.classList.remove("station-prompt--shake");
+  }
+});
+
+function isGiftReady() {
   const { wishlist, workshop, wrapping } = state.stationResults;
   return (
     wishlist?.accepted === true &&
     Array.isArray(workshop?.toysMade) &&
     workshop.toysMade.length > 0 &&
     Boolean(wrapping?.wrapper) &&
-    Boolean(wrapping?.ribbon) &&
-    wrapping.matchesWishlist === true
+    Boolean(wrapping?.ribbon)
   );
+}
+
+function shakeStationPrompt(message) {
+  stationPrompt.textContent = message;
+  stationPrompt.classList.remove("station-prompt--shake");
+  void stationPrompt.offsetWidth;
+  stationPrompt.classList.add("station-prompt--shake");
 }
 
 function submitGift() {
@@ -72,8 +92,12 @@ function submitGift() {
     stationPrompt.textContent = "Time's up!";
     return;
   }
-  if (!hasCorrectGift()) {
-    stationPrompt.textContent = "Your gift isn't ready yet!";
+  if (!isGiftReady()) {
+    shakeStationPrompt("Your gift isn't ready yet!");
+    return;
+  }
+  if (state.stationResults.wrapping.matchesWishlist !== true) {
+    shakeStationPrompt("Your gift doesn't match the wishlist!");
     return;
   }
 
@@ -85,6 +109,7 @@ function submitGift() {
 
   const remainingMs = state.remainingMs;
   state.deliveryResult = { correct: true, elapsedMs, remainingMs };
+  playSoundEffect(DELIVERY_SOUND_URL);
   stationPrompt.textContent = `Gift delivered with ${formatTime(remainingMs)} remaining`;
 }
 
@@ -113,6 +138,10 @@ function completeStation(station, result) {
 
 function enterStation(station) {
   if (stationOpen || worldSession === null) {
+    return;
+  }
+  if (station.id !== "wishlist" && state.stationResults.wishlist?.accepted !== true) {
+    shakeStationPrompt("Accept the challenge at the Wishlist first!");
     return;
   }
 

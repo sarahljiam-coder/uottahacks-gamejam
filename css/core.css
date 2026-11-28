@@ -391,6 +391,30 @@ h1 {
   pointer-events: none;
 }
 
+.station-prompt--shake {
+  animation: station-prompt-shake 240ms ease-in-out;
+}
+
+@keyframes station-prompt-shake {
+  25% {
+    transform: translateX(calc(-50% - 5px));
+  }
+
+  50% {
+    transform: translateX(calc(-50% + 5px));
+  }
+
+  75% {
+    transform: translateX(calc(-50% - 3px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .station-prompt--shake {
+    animation-duration: 1ms;
+  }
+}
+
 .game-controls {
   display: flex;
   align-items: center;
