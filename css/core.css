@@ -1,6 +1,22 @@
+@font-face {
+  font-family: "Craft Xmas";
+  src: url("../assets/font/craft_xmas/CraftXmasDEMO.otf") format("opentype");
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Santa Nort Pole";
+  src: url("../assets/font/santa_nort_pole/SantaNortPole.otf") format("opentype");
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
-  font-family: "Trebuchet MS", Arial, sans-serif;
+  font-family: "Santa Nort Pole", "Trebuchet MS", Arial, sans-serif;
   color: #fff8e8;
   background: #102b29;
   font-synthesis: none;
@@ -85,7 +101,7 @@ h1 {
 
 #game-title {
   color: var(--color-gold);
-  font-family: Georgia, serif;
+  font-family: "Craft Xmas", Georgia, serif;
   font-size: clamp(1.6rem, 4vw, 2.5rem);
   line-height: 1.25;
   margin-bottom: -15px;
