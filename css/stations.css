@@ -205,12 +205,44 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px 24px;
+  gap: 12px;
   margin: 0 0 18px;
-  padding: 12px 12px 12px 36px;
+  padding: 12px;
   border-radius: 8px;
   background: rgb(105 67 47 / 12%);
   text-align: left;
+  list-style: none;
+}
+
+.toy-instruction {
+  min-width: 0;
+  padding: 8px 12px;
+  border: 2px solid #b18c5a;
+  border-radius: 8px;
+  background: #fff8e8;
+}
+
+.toy-instruction-title {
+  margin: 0 0 8px;
+  font-size: 1rem;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+.part-preview-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.part-preview {
+  display: grid;
+  justify-items: center;
+  padding: 2px;
 }
 
 .part-palette {
@@ -234,7 +266,49 @@
 }
 
 .part-button {
-  padding: 8px 12px;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  gap: 4px;
+  min-width: 76px;
+  min-height: 82px;
+  padding: 6px;
+}
+
+.part-button-toy {
+  color: #68472e;
+  font-size: 0.7rem;
+  line-height: 1;
+}
+
+.part-sprite {
+  display: block;
+  width: 44px;
+  height: 44px;
+  image-rendering: pixelated;
+  shape-rendering: crispEdges;
+}
+
+.part-preview .part-sprite {
+  width: 40px;
+  height: 40px;
+}
+
+.assembly-slot .part-sprite {
+  width: 32px;
+  height: 32px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 .part-button:hover:not(:disabled),
@@ -271,6 +345,9 @@
 }
 
 .assembly-slot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   padding: 8px 12px;
   border-radius: 6px;
   background: #43834f;
