@@ -1,8 +1,46 @@
 import { mountHands } from "../hands.js";
 import { playSound } from "../audio.js";
 
+const SPRITE_NAMES = new Set([
+  "body",
+  "head",
+  "arms",
+  "legs",
+  "engine",
+  "car",
+  "wheels",
+  "chimney",
+  "antenna",
+  "hands",
+  "windows",
+  "bumper",
+  "dress",
+  "hair",
+  "base",
+  "point",
+  "handle",
+  "stripe",
+]);
+
 function formatPart(part) {
   return part.replace(/-/g, " ").replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function createPartSprite(part) {
+  const spriteName = SPRITE_NAMES.has(part) ? part : "generic";
+  const spriteUrl = new URL("../../assets/sprites/workshop-parts.svg", import.meta.url);
+  spriteUrl.hash = `part-${spriteName}`;
+
+  const sprite = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  sprite.classList.add("part-sprite");
+  sprite.setAttribute("viewBox", "0 0 32 32");
+  sprite.setAttribute("aria-hidden", "true");
+  sprite.setAttribute("focusable", "false");
+
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  use.setAttribute("href", spriteUrl.href);
+  sprite.append(use);
+  return sprite;
 }
 
 function createTextElement(tagName, className, text) {
@@ -71,9 +109,27 @@ export function startStation(levelConfig, rootElement, onComplete) {
   toyInstructions.className = "toy-instructions";
   levelConfig.toys.forEach((toy, toyIndex) => {
     const instruction = document.createElement("li");
-    instruction.textContent = `Toy ${toyIndex + 1}: ${formatPart(toy.id)} - ${toy.parts
-      .map(formatPart)
-      .join(", ")}`;
+    instruction.className = "toy-instruction";
+    instruction.append(
+      createTextElement(
+        "h3",
+        "toy-instruction-title",
+        `Toy ${toyIndex + 1}: ${formatPart(toy.id)}`,
+      ),
+    );
+
+    const partPreviews = document.createElement("ul");
+    partPreviews.className = "part-preview-list";
+    toy.parts.forEach((part) => {
+      const preview = document.createElement("li");
+      preview.className = "part-preview";
+      preview.append(
+        createPartSprite(part),
+        createTextElement("span", "visually-hidden", formatPart(part)),
+      );
+      partPreviews.append(preview);
+    });
+    instruction.append(partPreviews);
     toyInstructions.append(instruction);
   });
   card.append(toyInstructions);
@@ -105,7 +161,16 @@ export function startStation(levelConfig, rootElement, onComplete) {
     button.className = "part-button";
     button.type = "button";
     button.draggable = true;
-    button.textContent = `Toy ${toyIndex + 1}: ${formatPart(part)}`;
+    button.setAttribute(
+      "aria-label",
+      `Toy ${toyIndex + 1}: ${formatPart(levelConfig.toys[toyIndex].id)}, ${formatPart(part)}`,
+    );
+    button.title = button.getAttribute("aria-label");
+    button.append(
+      createTextElement("span", "part-button-toy", `Toy ${toyIndex + 1}`),
+      createPartSprite(part),
+      createTextElement("span", "visually-hidden", formatPart(part)),
+    );
     button.addEventListener("click", () => placePart(index));
     button.addEventListener("dragstart", (event) => {
       event.dataTransfer?.setData("text/plain", String(index));
@@ -130,13 +195,20 @@ export function startStation(levelConfig, rootElement, onComplete) {
     }
 
     const part = parts[index];
-    assembledParts.append(
+    const slot = createTextElement("li", "assembly-slot assembly-slot--built", "");
+    slot.append(
+      createPartSprite(part.part),
       createTextElement(
-        "li",
-        "assembly-slot assembly-slot--built",
-        `Toy ${part.toyIndex + 1}: ${formatPart(part.part)}`,
+        "span",
+        "visually-hidden",
+        `Toy ${part.toyIndex + 1}: ${formatPart(levelConfig.toys[part.toyIndex].id)}, ${formatPart(part.part)}`,
       ),
     );
+    slot.setAttribute(
+      "aria-label",
+      `Toy ${part.toyIndex + 1}: ${formatPart(levelConfig.toys[part.toyIndex].id)}, ${formatPart(part.part)}`,
+    );
+    assembledParts.append(slot);
     partButtons[index].disabled = true;
     nextPartIndex += 1;
     playSound("drop");
