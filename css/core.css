@@ -117,6 +117,48 @@ h1 {
   line-height: 1.6;
 }
 
+.results-title--passed {
+  color: #b8dd83;
+}
+
+.results-title--failed {
+  color: #ff9a83;
+}
+
+.results-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  width: min(100%, 520px);
+  margin: 0 0 28px;
+}
+
+.result-stat {
+  padding: 18px;
+  border: 2px solid #d5aa5e;
+  border-radius: 12px;
+  background: #173a33;
+}
+
+.result-stat dt {
+  color: #d5e5d7;
+  font-weight: 700;
+}
+
+.result-stat dd {
+  margin: 8px 0 0;
+  color: var(--color-gold);
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+}
+
+.results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
 .start-screen {
   gap: 0;
 }
