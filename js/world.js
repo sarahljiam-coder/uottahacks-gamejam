@@ -18,15 +18,70 @@ const WALLS = [
 ];
 
 const STATIONS = [
-  { label: "WISHLIST", x: 72, y: 72, width: 180, height: 104, color: "#b7984e" },
-  { label: "WORKSHOP", x: 390, y: 72, width: 180, height: 104, color: "#a84d42" },
-  { label: "WRAPPING", x: 708, y: 72, width: 180, height: 104, color: "#4b82a0" },
-  { label: "SANTA'S SLEIGH", x: 390, y: 336, width: 180, height: 104, color: "#75916a" },
+  {
+    id: "wishlist",
+    title: "Wishlist",
+    label: "WISHLIST",
+    x: 72,
+    y: 72,
+    width: 180,
+    height: 104,
+    color: "#b7984e",
+  },
+  {
+    id: "workshop",
+    title: "Workshop",
+    label: "WORKSHOP",
+    x: 390,
+    y: 72,
+    width: 180,
+    height: 104,
+    color: "#a84d42",
+  },
+  {
+    id: "wrapping",
+    title: "Wrapping",
+    label: "WRAPPING",
+    x: 708,
+    y: 72,
+    width: 180,
+    height: 104,
+    color: "#4b82a0",
+  },
+  {
+    id: "sleigh",
+    title: "Santa's Sleigh",
+    label: "SANTA'S SLEIGH",
+    x: 390,
+    y: 336,
+    width: 180,
+    height: 104,
+    color: "#75916a",
+  },
 ];
 
+const SLEIGH_STATION = STATIONS.find((station) => station.id === "sleigh");
+const SLEIGH_COLLISION_OFFSETS = [
+  { x: 43, y: 17, width: 85, height: 33 },
+  { x: 19, y: 39, width: 127, height: 43 },
+  { x: 134, y: 44, width: 26, height: 29 },
+  { x: 138, y: 58, width: 25, height: 21 },
+  { x: 10, y: 84, width: 153, height: 10 },
+];
+const STATION_INTERACTION_DISTANCE = 32;
 const COLLIDERS = [
   ...WALLS,
-  ...STATIONS.map(({ x, y, width, height }) => ({ x, y, width, height })),
+  ...STATIONS.filter((station) => station.id !== "sleigh").map(({ x, y, width, height }) => ({
+    x,
+    y,
+    width,
+    height,
+  })),
+  ...SLEIGH_COLLISION_OFFSETS.map((bounds) => ({
+    ...bounds,
+    x: SLEIGH_STATION.x + bounds.x,
+    y: SLEIGH_STATION.y + bounds.y,
+  })),
 ];
 
 function drawFloor(context) {
@@ -57,8 +112,102 @@ function drawWalls(context) {
   context.fillRect(WORLD_WIDTH - WALL_SIZE - 4, WALL_SIZE, 4, WORLD_HEIGHT - WALL_SIZE * 2);
 }
 
+function drawSleighStation(context, station) {
+  const { x, y } = station;
+
+  context.fillStyle = "#203f32";
+  context.fillRect(x + 14, y + 90, 145, 5);
+
+  context.fillStyle = "#382016";
+  context.fillRect(x + 10, y + 84, 136, 10);
+  context.fillRect(x + 143, y + 79, 10, 10);
+  context.fillRect(x + 150, y + 71, 10, 12);
+  context.fillRect(x + 154, y + 63, 9, 12);
+  context.fillRect(x + 149, y + 58, 10, 8);
+  context.fillRect(x + 142, y + 60, 10, 7);
+  context.fillRect(x + 138, y + 66, 9, 7);
+  context.fillStyle = "#bb833d";
+  context.fillRect(x + 14, y + 86, 128, 5);
+  context.fillRect(x + 145, y + 81, 6, 7);
+  context.fillRect(x + 153, y + 73, 5, 8);
+  context.fillRect(x + 157, y + 65, 4, 8);
+  context.fillRect(x + 150, y + 61, 7, 4);
+  context.fillRect(x + 143, y + 63, 7, 4);
+
+  context.fillStyle = "#382016";
+  context.fillRect(x + 46, y + 72, 9, 16);
+  context.fillRect(x + 116, y + 72, 9, 16);
+  context.fillStyle = "#bb833d";
+  context.fillRect(x + 49, y + 74, 4, 11);
+  context.fillRect(x + 119, y + 74, 4, 11);
+
+  context.fillStyle = "#321b15";
+  context.fillRect(x + 25, y + 39, 15, 8);
+  context.fillRect(x + 19, y + 46, 16, 25);
+  context.fillRect(x + 25, y + 68, 12, 9);
+  context.fillRect(x + 34, y + 74, 104, 8);
+  context.fillRect(x + 133, y + 69, 13, 9);
+  context.fillRect(x + 141, y + 61, 12, 12);
+  context.fillRect(x + 148, y + 53, 12, 13);
+  context.fillRect(x + 143, y + 47, 12, 9);
+  context.fillRect(x + 134, y + 44, 14, 8);
+  context.fillStyle = "#b6322c";
+  context.fillRect(x + 29, y + 46, 107, 28);
+  context.fillRect(x + 37, y + 72, 96, 5);
+  context.fillRect(x + 24, y + 49, 9, 18);
+  context.fillRect(x + 135, y + 68, 9, 6);
+  context.fillRect(x + 144, y + 60, 7, 9);
+  context.fillRect(x + 151, y + 54, 7, 10);
+  context.fillStyle = "#d94a3b";
+  context.fillRect(x + 36, y + 50, 86, 15);
+  context.fillRect(x + 40, y + 66, 80, 5);
+  context.fillRect(x + 30, y + 52, 5, 13);
+  context.fillStyle = "#e5b24f";
+  context.fillRect(x + 28, y + 43, 108, 5);
+  context.fillRect(x + 136, y + 45, 9, 5);
+  context.fillRect(x + 144, y + 49, 7, 5);
+
+  context.fillStyle = "#321b15";
+  context.fillRect(x + 43, y + 23, 27, 27);
+  context.fillRect(x + 72, y + 17, 29, 33);
+  context.fillRect(x + 103, y + 27, 25, 23);
+  context.fillStyle = "#3e7543";
+  context.fillRect(x + 47, y + 27, 19, 19);
+  context.fillStyle = "#d94a3b";
+  context.fillRect(x + 75, y + 21, 23, 25);
+  context.fillStyle = "#4b82a0";
+  context.fillRect(x + 107, y + 31, 17, 15);
+  context.fillStyle = "#e5b24f";
+  context.fillRect(x + 53, y + 27, 6, 19);
+  context.fillRect(x + 47, y + 33, 19, 5);
+  context.fillRect(x + 83, y + 21, 6, 25);
+  context.fillRect(x + 75, y + 29, 23, 5);
+  context.fillRect(x + 112, y + 31, 6, 15);
+  context.fillRect(x + 107, y + 36, 17, 4);
+  context.fillStyle = "#fff0a0";
+  context.fillRect(x + 82, y + 16, 8, 5);
+  context.fillRect(x + 79, y + 13, 14, 3);
+}
+
+function drawSleighLabel(context, station) {
+  const { x, y, width, label } = station;
+
+  context.fillStyle = "#203f32";
+  context.fillRect(x + 22, y - 20, width - 44, 18);
+  context.fillStyle = "#fff2d6";
+  context.font = "bold 14px monospace";
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.fillText(label, x + width / 2, y - 11, width - 48);
+}
+
 function drawStation(context, station) {
   const { x, y, width, height, label, color } = station;
+
+  if (station.id === "sleigh") {
+    drawSleighStation(context, station);
+    return;
+  }
 
   context.fillStyle = "#203f32";
   context.fillRect(x + 5, y + 7, width, height);
@@ -90,7 +239,14 @@ function drawWorld(context) {
   }
 }
 
-export function startWorld(canvas) {
+export function startWorld(
+  canvas,
+  {
+    onNearbyStationChange = () => {},
+    onStationEnter = () => {},
+    onSleighSubmit = () => {},
+  } = {},
+) {
   canvas.width = WORLD_WIDTH;
   canvas.height = WORLD_HEIGHT;
 
@@ -105,6 +261,40 @@ export function startWorld(canvas) {
   let previousTime = null;
   let isPaused = false;
   let isStopped = false;
+  let nearbyStation = null;
+
+  function setNearbyStation(station) {
+    if (station?.id === nearbyStation?.id) {
+      return;
+    }
+
+    nearbyStation = station;
+    onNearbyStationChange(station);
+  }
+
+  function findNearbyStation() {
+    const { x, y } = player.getPosition();
+    return (
+      STATIONS.find((station) => {
+        const closestX = Math.max(station.x, Math.min(x, station.x + station.width));
+        const closestY = Math.max(station.y, Math.min(y, station.y + station.height));
+        return Math.hypot(x - closestX, y - closestY) <= STATION_INTERACTION_DISTANCE;
+      }) ?? null
+    );
+  }
+
+  function handleStationKeyDown(event) {
+    if (event.key.toLowerCase() !== "e" || event.repeat || isPaused || !nearbyStation) {
+      return;
+    }
+
+    event.preventDefault();
+    if (nearbyStation.id === "sleigh") {
+      onSleighSubmit(nearbyStation);
+    } else {
+      onStationEnter(nearbyStation);
+    }
+  }
 
   function drawFrame(currentTime) {
     if (isStopped) {
@@ -117,19 +307,23 @@ export function startWorld(canvas) {
 
     if (!isPaused) {
       player.update(deltaSeconds, COLLIDERS, ROOM_BOUNDS);
+      setNearbyStation(findNearbyStation());
     }
 
     drawWorld(context);
     player.draw(context);
+    drawSleighLabel(context, SLEIGH_STATION);
     animationFrame = window.requestAnimationFrame(drawFrame);
   }
 
   drawFrame(0);
+  window.addEventListener("keydown", handleStationKeyDown);
 
   return {
     pause() {
       isPaused = true;
       player.clearInput();
+      setNearbyStation(null);
     },
     resume() {
       isPaused = false;
@@ -143,6 +337,8 @@ export function startWorld(canvas) {
 
       isStopped = true;
       window.cancelAnimationFrame(animationFrame);
+      window.removeEventListener("keydown", handleStationKeyDown);
+      setNearbyStation(null);
       player.destroy();
     },
   };

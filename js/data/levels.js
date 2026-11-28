@@ -29,7 +29,7 @@ const levelVariants = [
       timeTarget: 90,
       passScore: 600,
     },
-    // Version B 
+    // Version B
     {
       id: 1,
       wishlistText:
@@ -44,7 +44,7 @@ const levelVariants = [
       timeTarget: 90,
       passScore: 600,
     },
-    // Version C 
+    // Version C
     {
       id: 1,
       wishlistText:

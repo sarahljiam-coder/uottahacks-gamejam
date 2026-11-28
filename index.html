@@ -36,7 +36,7 @@
         <header class="hud" id="hud">
           <div class="hud-title">
             <span class="eyebrow">Santa's Workshop</span>
-            <strong>Level 1</strong>
+            <strong id="level-number">Level 1</strong>
           </div>
           <div class="hud-item">
             <span class="hud-label">Time</span>
@@ -57,28 +57,42 @@
             id="world-canvas"
             width="960"
             height="540"
+            tabindex="0"
             aria-label="Workshop game area"
           >
             Your workshop map will appear here.
           </canvas>
-          <div id="station-root" aria-live="polite"></div>
+          <div id="station-root" hidden></div>
+          <div id="station-prompt" class="station-prompt" role="status" hidden></div>
         </div>
 
-        <div class="game-controls">
+        <div class="game-controls" id="game-controls">
           <p>Move with WASD or the arrow keys.</p>
-          <button class="button button-secondary" id="show-results-button" type="button">
-            Show results
-          </button>
         </div>
       </section>
 
       <section class="screen results-screen" data-screen="results" aria-labelledby="results-title" hidden>
         <p class="eyebrow">Santa's Workshop</p>
-        <h1 id="results-title">Nice work, elf!</h1>
-        <p>This is where your time and score will appear.</p>
-        <button class="button button-primary" id="back-to-game-button" type="button">
-          Back to game
-        </button>
+        <h1 id="results-title">Level complete!</h1>
+        <p class="results-message" id="results-message" role="status"></p>
+        <dl class="results-summary">
+          <div class="result-stat">
+            <dt>Total time</dt>
+            <dd id="results-time">00:00</dd>
+          </div>
+          <div class="result-stat">
+            <dt>Score</dt>
+            <dd id="results-score">0</dd>
+          </div>
+        </dl>
+        <div class="results-actions">
+          <button class="button button-primary" id="retry-level-button" type="button">
+            Retry
+          </button>
+          <button class="button button-secondary" id="next-level-button" type="button" hidden>
+            Next Level
+          </button>
+        </div>
       </section>
 
       <dialog class="exit-dialog" id="exit-dialog" aria-labelledby="exit-dialog-title">
