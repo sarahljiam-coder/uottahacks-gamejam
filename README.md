@@ -1,7 +1,10 @@
-Elf Gift-Wrap Game: Project Context
-Repo: uottahacks-gamejam. Paste this whole doc into Claude, then say who you are and which issue you are on (for example: 'I'm Person 2, working on P2-04, here is my current code') and what you need help with.
+Work as an Elf at Santa's Workshop in the North Pole!
 
-## Running the game
+Accept your first wish list and start assembling & wrapping gifts to send off for delivery in Santa's Sleigh!
+Be the fastest Elf in the North Pole!
+
+game made by sarah & kelso
+used claude + copilot 
 
 Open this folder in VS Code and run `index.html` with Live Server (or another local
 HTTP server). Do not open the HTML file directly: browser ES modules need a server.
