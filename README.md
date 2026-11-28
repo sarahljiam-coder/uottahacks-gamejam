@@ -7,6 +7,6 @@ game made by sarah & kelso
 
 used claude + copilot
 
-The title screen uses the provided CraftXmas font, and other interface text uses
-SantaNortPole. These fonts are for this private learning project; verify their
-terms before sharing or deploying the game.
+The title screen uses the provided CraftXmas font (https://www.dafont.com/craft-xmas.font), and other interface text uses
+SantaNortPole(https://www.dafont.com/santa-nort-pole.font).
+
