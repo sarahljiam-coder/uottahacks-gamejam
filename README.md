@@ -11,9 +11,10 @@ HTTP server). Do not open the HTML file directly: browser ES modules need a serv
 - Use the mouse or keyboard to build toys and choose wrapping.
 - Music starts after pressing Play; use Settings to toggle it.
 
-The current build uses canvas/CSS placeholder art and synthesized Web Audio tones.
-No third-party asset packs are included until their source and usage terms are
-verified.
+The title screen uses the provided CraftXmas font, and other interface text uses
+SantaNortPole. The game still uses synthesized Web Audio tones. These fonts are
+for this private learning project; verify their terms before sharing or
+deploying the game.
 
 1. What we're building
 A Christmas-themed pixel-art browser game for a hackathon. It is our first hackathon, the team is two people, and both of us have little coding experience, so we rely on AI help. Please explain code in plain language, give small steps, and add comments.
