@@ -1,17 +1,24 @@
 import { renderResults, showScreen } from "./screens.js";
 import { state, storeStationResult } from "./state.js";
-import { startStation } from "./stations/stub.js";
-import { playSoundEffect } from "./audio.js";
+import { startStation as startWishlist } from "./stations/wishlist.js";
+import { startStation as startWorkshop } from "./stations/workshop.js";
+import { startStation as startWrapping } from "./stations/wrapping.js";
+import { playSound, setMusicEnabled, startMusic } from "./audio.js";
 import { createLevelTimer } from "./timer.js";
 import { calculateScore } from "./scoring.js";
 import { levels } from "./data/levels.js";
 import { startWorld } from "./world.js";
 
-const MAX_LEVELS = 5;
-const PLAYABLE_LEVELS = levels.slice(0, MAX_LEVELS);
+const PLAYABLE_LEVELS = levels;
+const STATION_STARTERS = {
+  wishlist: startWishlist,
+  workshop: startWorkshop,
+  wrapping: startWrapping,
+};
 const startButton = document.querySelector("#start-button");
 const optionsButton = document.querySelector("#options-button");
 const backToMenuButton = document.querySelector("#back-to-menu-button");
+const musicToggleButton = document.querySelector("#music-toggle-button");
 const retryLevelButton = document.querySelector("#retry-level-button");
 const nextLevelButton = document.querySelector("#next-level-button");
 const exitGameButton = document.querySelector("#exit-game-button");
@@ -24,13 +31,10 @@ const stationPrompt = document.querySelector("#station-prompt");
 const gameControls = document.querySelector("#game-controls");
 const timerDisplay = document.querySelector("#timer-display");
 const levelNumber = document.querySelector("#level-number");
-const DELIVERY_SOUND_URL = new URL(
-  "../assets/sound_effects/dragon-studio-christmas-twinkle-effect-451850.mp3",
-  import.meta.url,
-).href;
 
 let worldSession = null;
 let stationOpen = false;
+let stationCleanup = null;
 let currentLevelConfig = null;
 let levelTimer = null;
 
@@ -78,6 +82,7 @@ function finishLevel(elapsedMs, timedOut = false) {
 
   closeStationView();
   worldSession?.pause();
+  playSound(scoreResult.passed ? "success" : "error");
   renderResults({
     levelId: currentLevelConfig.id,
     time: formatTime(elapsedMs),
@@ -142,10 +147,12 @@ function submitGift() {
   }
   if (!isGiftReady()) {
     shakeStationPrompt("Your gift isn't ready yet!");
+    playSound("error");
     return;
   }
   if (state.stationResults.wrapping.matchesWishlist !== true) {
     shakeStationPrompt("Your gift doesn't match the wishlist!");
+    playSound("error");
     return;
   }
 
@@ -157,11 +164,13 @@ function submitGift() {
 
   const remainingMs = state.remainingMs;
   state.deliveryResult = { correct: true, elapsedMs, remainingMs };
-  playSoundEffect(DELIVERY_SOUND_URL);
+  playSound("deliver");
   finishLevel(elapsedMs);
 }
 
 function closeStationView() {
+  stationCleanup?.();
+  stationCleanup = null;
   stationOpen = false;
   stationRoot.replaceChildren();
   stationRoot.hidden = true;
@@ -178,6 +187,7 @@ function completeStation(station, result) {
   storeStationResult(station.id, result);
   if (station.id === "wishlist" && result?.accepted === true) {
     levelTimer.start();
+    playSound("accept");
   }
   closeStationView();
   worldSession?.resume();
@@ -199,7 +209,11 @@ function enterStation(station) {
   gameControls.setAttribute("aria-hidden", "true");
   stationRoot.hidden = false;
 
-  startStation(
+  const startStation = STATION_STARTERS[station.id];
+  if (!startStation) {
+    throw new RangeError(`No station is registered for "${station.id}".`);
+  }
+  stationCleanup = startStation(
     { ...currentLevelConfig, stationId: station.id, stationName: station.title },
     stationRoot,
     (result) => completeStation(station, result),
@@ -232,8 +246,14 @@ function stopWorld() {
 }
 
 function startNewGame() {
+  startMusic();
   state.currentLevelIndex = 0;
   startLevel();
+}
+
+function updateMusicButton() {
+  musicToggleButton.textContent = `Music: ${state.musicOn ? "On" : "Off"}`;
+  musicToggleButton.setAttribute("aria-pressed", String(state.musicOn));
 }
 
 function startNextLevel() {
@@ -251,6 +271,12 @@ function startNextLevel() {
 startButton.addEventListener("click", startNewGame);
 optionsButton.addEventListener("click", () => showScreen("options"));
 backToMenuButton.addEventListener("click", () => showScreen("start"));
+musicToggleButton.addEventListener("click", () => {
+  state.musicOn = !state.musicOn;
+  setMusicEnabled(state.musicOn);
+  updateMusicButton();
+  playSound("click");
+});
 retryLevelButton.addEventListener("click", startLevel);
 nextLevelButton.addEventListener("click", startNextLevel);
 exitGameButton.addEventListener("click", () => {
@@ -275,3 +301,5 @@ confirmExitButton.addEventListener("click", () => {
   showScreen("start");
   startButton.focus();
 });
+
+updateMusicButton();

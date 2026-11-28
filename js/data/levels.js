@@ -83,10 +83,10 @@ const levelVariants = [
     {
       id: 2,
       wishlistText:
-        'I want a toy train and a teddy bear! Please wrap them in grass-colour, with stripes, and tie it with a a ribbon the colour of sand.',
+          'I want a toy train and a teddy bear! Wrap them in grass-colour stripes and tie them with a golden-sand ribbon.',
       toys: [
         { id: 'train', parts: ['engine', 'car', 'wheels', 'chimney'] },
-        { id: 'teddy', parts: ['body', 'hands', 'arms', 'legs'] },
+          { id: 'teddy', parts: ['body', 'head', 'arms', 'legs'] },
       ],
       wrapRequirements: {
         wrapper: { color: 'green', pattern: 'striped' },
@@ -119,14 +119,14 @@ const levelVariants = [
     {
       id: 3,
       wishlistText:
-        "I'd like a doll, a toy car and a spinning top. My wrapper should be the color of a pine tree. I want a winter-themed wrapping design. My ribbon has to be bold and make Christmas colors with my wrapper.",
+        "I'd like a doll, a toy car and a spinning top. Wrap them in pine-tree green paper with snowflakes and a bright red ribbon.",
       toys: [
         { id: 'doll', parts: ['body', 'head', 'arms', 'legs', 'dress', 'hair'] },
         { id: 'car', parts: ['body', 'wheels', 'windows', 'bumper'] },
         { id: 'top', parts: ['base', 'point', 'handle', 'stripe'] },
       ],
       wrapRequirements: {
-        wrapper: { color: 'green', pattern: 'polka-dot' },
+        wrapper: { color: 'green', pattern: 'snowflake' },
         ribbon: { color: 'red' },
       },
       timeTarget: 210,
@@ -136,13 +136,13 @@ const levelVariants = [
     {
       id: 3,
       wishlistText:
-        "I'd like two teddy bears and two toy cars. My wrapper should be the color of the sky and have patterns of things that fall from the sky. I want a yellow ribbon.",
+      "I'd like two teddy bears and two toy cars. Use sky-blue paper covered with falling snowflakes and a yellow ribbon.",
       toys: [
         { id: 'teddy', parts: ['body', 'hands', 'arms', 'legs'] },
         { id: 'teddy', parts: ['body', 'hands', 'arms', 'legs'] },
         { id: 'car', parts: ['body', 'wheels', 'windows', 'bumper'] },
         { id: 'car', parts: ['body', 'wheels', 'windows', 'bumper'] },
-          ],
+      ],
       wrapRequirements: {
         wrapper: { color: 'blue', pattern: 'snowflake' },
         ribbon: { color: 'yellow' },

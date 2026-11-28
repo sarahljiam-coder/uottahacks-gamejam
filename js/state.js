@@ -8,6 +8,7 @@ export const state = {
   timerExpired: false,
   deliveryResult: null,
   levelResult: null,
+  musicOn: true,
 };
 
 export function storeStationResult(stationId, result) {

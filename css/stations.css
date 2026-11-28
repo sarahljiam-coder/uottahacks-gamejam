@@ -48,3 +48,237 @@
 .mitten.hidden {
   display: none;
 }
+
+#station-root.station {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: transparent;
+  pointer-events: auto;
+}
+
+#station-root.station[hidden] {
+  display: none;
+}
+
+.station-card,
+.wishlist-card {
+  position: relative;
+  z-index: 1;
+  padding: clamp(24px, 5vw, 48px);
+  border: 4px solid #8e6337;
+  border-radius: 12px;
+  background: #f3e5c4;
+  color: #3c2b1d;
+  text-align: center;
+  box-shadow: 0 12px 30px rgb(0 0 0 / 35%);
+}
+
+.wishlist-card {
+  width: min(100%, 560px);
+}
+
+.workshop-card,
+.wrapping-card {
+  width: min(100%, 900px);
+  max-height: 100%;
+  overflow-y: auto;
+}
+
+.wishlist-eyebrow {
+  margin: 0 0 8px;
+  color: #8e4a36;
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.station-card h2 {
+  margin: 0;
+  color: #3c2b1d;
+  font-size: clamp(1.8rem, 5vw, 2.5rem);
+}
+
+.station-intro {
+  margin: 12px auto 20px;
+  max-width: 46rem;
+  line-height: 1.45;
+}
+
+.wishlist-message {
+  margin: 24px 0;
+  font-size: clamp(1.2rem, 3vw, 1.6rem);
+  line-height: 1.5;
+}
+
+.toy-instructions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 24px;
+  margin: 0 0 18px;
+  padding: 12px 12px 12px 36px;
+  border-radius: 8px;
+  background: rgb(105 67 47 / 12%);
+  text-align: left;
+}
+
+.part-palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 14px;
+}
+
+.part-button,
+.choice-button {
+  min-height: 44px;
+  border: 2px solid #8e6337;
+  border-radius: 8px;
+  background: #fff8e8;
+  color: #3c2b1d;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.part-button {
+  padding: 8px 12px;
+}
+
+.part-button:hover:not(:disabled),
+.choice-button:hover {
+  background: #f5d894;
+}
+
+.part-button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.assembly-tray {
+  min-height: 76px;
+  padding: 12px;
+  border: 2px dashed #69432f;
+  border-radius: 8px;
+  background: rgb(255 248 232 / 35%);
+}
+
+.assembly-list:empty::before {
+  content: "Drop the next piece here";
+  color: #68472e;
+}
+
+.assembly-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.assembly-slot {
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: #43834f;
+  color: #fff8e8;
+  font-weight: 700;
+}
+
+.station-status {
+  min-height: 1.5em;
+  margin: 14px 0;
+  font-weight: 700;
+}
+
+.wrapping-choices {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.choice-group {
+  min-width: 0;
+  margin: 0;
+  padding: 10px;
+  border: 2px solid #b18c5a;
+  border-radius: 8px;
+}
+
+.choice-legend {
+  padding: 0 6px;
+  font-weight: 800;
+}
+
+.choice-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px;
+  padding: 6px 8px;
+}
+
+.choice-button[aria-pressed="true"] {
+  outline: 3px solid #43834f;
+  outline-offset: 1px;
+}
+
+.choice-swatch {
+  display: inline-block;
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
+  border: 1px solid #68472e;
+  border-radius: 4px;
+  background-color: var(--choice-color);
+}
+
+.choice-pattern[data-pattern="polka-dot"] {
+  background-image: radial-gradient(#8e6337 2px, transparent 2.5px);
+  background-size: 9px 9px;
+}
+
+.choice-pattern[data-pattern="striped"] {
+  background-image: repeating-linear-gradient(
+    45deg,
+    #8e6337 0 3px,
+    transparent 3px 7px
+  );
+}
+
+.choice-pattern[data-pattern="snowflake"] {
+  background-image:
+    radial-gradient(#fff 2px, transparent 2.5px),
+    radial-gradient(#fff 2px, transparent 2.5px);
+  background-position: 0 0, 6px 6px;
+  background-size: 12px 12px;
+}
+
+.wishlist-accept {
+  cursor: pointer;
+}
+
+.wishlist-accept:disabled {
+  cursor: default;
+}
+
+@media (max-width: 480px) {
+  #station-root.station {
+    padding: 12px;
+  }
+
+  .station-card,
+  .wishlist-card {
+    padding: 20px 14px;
+  }
+
+  .wrapping-choices {
+    grid-template-columns: 1fr;
+  }
+}
