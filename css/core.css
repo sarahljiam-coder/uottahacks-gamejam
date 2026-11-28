@@ -267,6 +267,10 @@ h1 {
   font-variant-numeric: tabular-nums;
 }
 
+.hud-item strong.timer-expired {
+  color: #ff7770;
+}
+
 .hud-exit-button {
   justify-self: end;
   min-height: 44px;

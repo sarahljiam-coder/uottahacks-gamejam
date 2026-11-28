@@ -18,10 +18,46 @@ const WALLS = [
 ];
 
 const STATIONS = [
-  { id: "wishlist", title: "Wishlist", label: "WISHLIST", x: 72, y: 72, width: 180, height: 104, color: "#b7984e" },
-  { id: "workshop", title: "Workshop", label: "WORKSHOP", x: 390, y: 72, width: 180, height: 104, color: "#a84d42" },
-  { id: "wrapping", title: "Wrapping", label: "WRAPPING", x: 708, y: 72, width: 180, height: 104, color: "#4b82a0" },
-  { id: "sleigh", title: "Santa's Sleigh", label: "SANTA'S SLEIGH", x: 390, y: 336, width: 180, height: 104, color: "#75916a" },
+  {
+    id: "wishlist",
+    title: "Wishlist",
+    label: "WISHLIST",
+    x: 72,
+    y: 72,
+    width: 180,
+    height: 104,
+    color: "#b7984e",
+  },
+  {
+    id: "workshop",
+    title: "Workshop",
+    label: "WORKSHOP",
+    x: 390,
+    y: 72,
+    width: 180,
+    height: 104,
+    color: "#a84d42",
+  },
+  {
+    id: "wrapping",
+    title: "Wrapping",
+    label: "WRAPPING",
+    x: 708,
+    y: 72,
+    width: 180,
+    height: 104,
+    color: "#4b82a0",
+  },
+  {
+    id: "sleigh",
+    title: "Santa's Sleigh",
+    label: "SANTA'S SLEIGH",
+    x: 390,
+    y: 336,
+    width: 180,
+    height: 104,
+    color: "#75916a",
+  },
 ];
 
 const STATION_INTERACTION_DISTANCE = 32;
@@ -93,7 +129,11 @@ function drawWorld(context) {
 
 export function startWorld(
   canvas,
-  { onNearbyStationChange = () => {}, onStationEnter = () => {} } = {},
+  {
+    onNearbyStationChange = () => {},
+    onStationEnter = () => {},
+    onSleighSubmit = () => {},
+  } = {},
 ) {
   canvas.width = WORLD_WIDTH;
   canvas.height = WORLD_HEIGHT;
@@ -124,15 +164,9 @@ export function startWorld(
     const { x, y } = player.getPosition();
     return (
       STATIONS.find((station) => {
-        if (station.id === "sleigh") {
-          return false;
-        }
-
         const closestX = Math.max(station.x, Math.min(x, station.x + station.width));
         const closestY = Math.max(station.y, Math.min(y, station.y + station.height));
-        return (
-          Math.hypot(x - closestX, y - closestY) <= STATION_INTERACTION_DISTANCE
-        );
+        return Math.hypot(x - closestX, y - closestY) <= STATION_INTERACTION_DISTANCE;
       }) ?? null
     );
   }
@@ -143,7 +177,11 @@ export function startWorld(
     }
 
     event.preventDefault();
-    onStationEnter(nearbyStation);
+    if (nearbyStation.id === "sleigh") {
+      onSleighSubmit(nearbyStation);
+    } else {
+      onStationEnter(nearbyStation);
+    }
   }
 
   function drawFrame(currentTime) {

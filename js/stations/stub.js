@@ -1,3 +1,13 @@
+const STUB_RESULTS = {
+  wishlist: { accepted: true },
+  workshop: { toysMade: ["placeholder-toy"] },
+  wrapping: {
+    wrapper: { color: "green", pattern: "dots" },
+    ribbon: { color: "red" },
+    matchesWishlist: true,
+  },
+};
+
 export function startStation(levelConfig, rootElement, onComplete) {
   const popup = document.createElement("section");
   popup.className = "station-popup";
@@ -21,10 +31,17 @@ export function startStation(levelConfig, rootElement, onComplete) {
   completeButton.className = "button button-primary";
   completeButton.id = "complete-station-button";
   completeButton.type = "button";
-  completeButton.textContent = "Finish test station";
+  completeButton.textContent =
+    levelConfig.stationId === "wishlist" ? "Accept challenge" : "Finish test station";
   completeButton.addEventListener(
     "click",
-    () => onComplete({ completed: true, stationId: levelConfig.stationId }),
+    () =>
+      onComplete(
+        STUB_RESULTS[levelConfig.stationId] ?? {
+          completed: true,
+          stationId: levelConfig.stationId,
+        },
+      ),
     { once: true },
   );
 
