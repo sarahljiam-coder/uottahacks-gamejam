@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="part-generic" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M5 5h22v22H5z"/>
+    <path fill="#d7a94b" d="M8 8h16v16H8z"/>
+    <path fill="#fff1c8" d="M11 11h4v4h-4zm6 6h4v4h-4z"/>
+  </symbol>
+  <symbol id="part-body" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M8 3h16v3h3v20h-3v3H8v-3H5V6h3z"/>
+    <path fill="#d7a94b" d="M9 7h14v18H9z"/>
+    <path fill="#fff1c8" d="M12 10h3v3h-3zm6 9h3v3h-3z"/>
+    <path fill="#43834f" d="M15 14h3v4h-3z"/>
+  </symbol>
+  <symbol id="part-head" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M7 5h4V2h10v3h4v5h3v13h-4v4H8v-4H4V10h3z"/>
+    <path fill="#e2b16b" d="M9 7h14v16H9z"/>
+    <path fill="#69432f" d="M11 13h3v3h-3zm7 0h3v3h-3zM14 19h4v2h-4z"/>
+    <path fill="#b7483f" d="M4 8h3v4H4zm21 0h3v4h-3z"/>
+  </symbol>
+  <symbol id="part-arms" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M2 10h5V7h5v5h8V7h5v3h5v12h-5v3h-5v-5h-8v5H7v-3H2z"/>
+    <path fill="#b7483f" d="M5 12h5v8H5zm17 0h5v8h-5z"/>
+    <path fill="#e2b16b" d="M10 12h12v8H10z"/>
+  </symbol>
+  <symbol id="part-legs" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M6 3h8v20h3V3h8v22h4v5H17v-5h-2v5H3v-5h3z"/>
+    <path fill="#43834f" d="M9 6h4v14H9zm8 0h4v14h-4z"/>
+    <path fill="#b7483f" d="M7 25h6v3H7zm11 0h6v3h-6z"/>
+  </symbol>
+  <symbol id="part-engine" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M2 15h5v-5h4V6h5v4h5v5h7v10H2z"/>
+    <path fill="#b7483f" d="M5 17h21v6H5z"/>
+    <path fill="#d7a94b" d="M10 12h8v5h-8z"/>
+    <path fill="#fff1c8" d="M21 17h4v4h-4z"/>
+    <path fill="#69432f" d="M6 24h5v5H6zm16 0h5v5h-5z"/>
+  </symbol>
+  <symbol id="part-car" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M4 11h4l3-5h11l4 5h3v12H4z"/>
+    <path fill="#b7483f" d="M7 14h18v6H7z"/>
+    <path fill="#b6dce1" d="M12 9h4v4h-6zm6 0h3l3 4h-6z"/>
+    <path fill="#69432f" d="M7 21h6v7H7zm13 0h6v7h-6z"/>
+    <path fill="#fff1c8" d="M9 23h2v3H9zm13 0h2v3h-2z"/>
+  </symbol>
+  <symbol id="part-wheels" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M4 8h9v3h3V8h9v3h3v13h-3v3h-9v-3h-3v3H4v-3H1V11h3z"/>
+    <path fill="#31525a" d="M5 12h7v8H5zm15 0h7v8h-7z"/>
+    <path fill="#d7a94b" d="M7 14h3v4H7zm15 0h3v4h-3z"/>
+  </symbol>
+  <symbol id="part-chimney" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M7 4h18v5h-3v19H10V9H7z"/>
+    <path fill="#b7483f" d="M11 9h10v15H11z"/>
+    <path fill="#fff1c8" d="M7 2h18v4H7zm4 11h4v3h-4zm6 6h4v3h-4z"/>
+  </symbol>
+  <symbol id="part-antenna" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M14 12h4v17h-4z"/>
+    <path fill="#43834f" d="M11 15h10v9H11z"/>
+    <path fill="#69432f" d="M9 10V6h4V2h6v4h4v4h-4v4h-6v-4z"/>
+    <path fill="#d7a94b" d="M13 6h6v4h-6z"/>
+    <path fill="#fff1c8" d="M16 3h3v3h-3z"/>
+  </symbol>
+  <symbol id="part-hands" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M2 13h4V8h4v4h2V5h4v7h2V3h4v9h2V7h4v6h3v10h-4v4H5v-4H2z"/>
+    <path fill="#e2b16b" d="M5 15h22v7H5z"/>
+    <path fill="#fff1c8" d="M8 18h4v3H8zm12 0h4v3h-4z"/>
+  </symbol>
+  <symbol id="part-windows" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M3 5h12v22H3zm14 0h12v22H17z"/>
+    <path fill="#b6dce1" d="M6 8h6v9H6zm14 0h6v9h-6z"/>
+    <path fill="#fff1c8" d="M7 9h2v6H7zm14 0h2v6h-2z"/>
+    <path fill="#43834f" d="M6 20h6v4H6zm14 0h6v4h-6z"/>
+  </symbol>
+  <symbol id="part-bumper" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M2 9h5V6h18v3h5v14h-5v3H7v-3H2z"/>
+    <path fill="#b7483f" d="M6 12h20v8H6z"/>
+    <path fill="#d7a94b" d="M9 14h3v4H9zm11 0h3v4h-3z"/>
+    <path fill="#fff1c8" d="M13 14h6v4h-6z"/>
+  </symbol>
+  <symbol id="part-dress" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M11 3h10v4h4v5h-4l8 14v4H3v-4l8-14H7V7h4z"/>
+    <path fill="#b7483f" d="M12 9h8l7 15H5z"/>
+    <path fill="#fff1c8" d="M8 24h4v3H8zm7 0h4v3h-4zm7 0h4v3h-4z"/>
+    <path fill="#d7a94b" d="M14 14h4v4h-4z"/>
+  </symbol>
+  <symbol id="part-hair" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M7 7h4V3h14v4h4v13h-4v8h-4v-5h-4v-4h-4v4H9v-5H5V9h2z"/>
+    <path fill="#d7a94b" d="M11 7h12v4h4v8h-4v-4h-4v-3h-8z"/>
+    <path fill="#fff1c8" d="M8 10h3v4H8zm13-4h4v4h-4z"/>
+  </symbol>
+  <symbol id="part-base" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M13 3h6v4h4v5h4v10h-4v5H9v-5H5V12h4V7h4z"/>
+    <path fill="#43834f" d="M14 7h4v4h4v4h4v5h-4v5h-8v-5h-4v-8h4z"/>
+    <path fill="#d7a94b" d="M12 15h8v4h-8zm3 8h5v3h-5z"/>
+  </symbol>
+  <symbol id="part-point" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M14 2h4v4h3v4h3v4h3v5h-3v4H8v-4H5v-5h3v-4h3v-4h3z"/>
+    <path fill="#b6dce1" d="M15 6h3v5h3v4h3v4H9v-4h3v-4h3z"/>
+    <path fill="#fff1c8" d="M15 7h2v7h-2z"/>
+  </symbol>
+  <symbol id="part-handle" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M12 3h8v4h4v8h-4v4h-2v10h-6V19h-2v-4H6V7h6z"/>
+    <path fill="#d7a94b" d="M13 6h6v6h-6z"/>
+    <path fill="#b7483f" d="M11 10h3v4h4v-4h3v6h-4v11h-2V16h-4z"/>
+    <path fill="#fff1c8" d="M14 7h3v3h-3z"/>
+  </symbol>
+  <symbol id="part-stripe" viewBox="0 0 32 32" shape-rendering="crispEdges">
+    <path fill="#69432f" d="M4 4h24v24H4z"/>
+    <path fill="#b7483f" d="M7 7h6v6H7zm12 0h6v6h-6zM7 19h6v6H7zm12 0h6v6h-6z"/>
+    <path fill="#fff1c8" d="M13 7h6v6h-6zm-6 6h6v6H7zm12 0h6v6h-6zm-6 6h6v6h-6z"/>
+  </symbol>
+</svg>
