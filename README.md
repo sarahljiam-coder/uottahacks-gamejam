@@ -1,5 +1,20 @@
 Elf Gift-Wrap Game: Project Context
 Repo: uottahacks-gamejam. Paste this whole doc into Claude, then say who you are and which issue you are on (for example: 'I'm Person 2, working on P2-04, here is my current code') and what you need help with.
+
+## Running the game
+
+Open this folder in VS Code and run `index.html` with Live Server (or another local
+HTTP server). Do not open the HTML file directly: browser ES modules need a server.
+
+- Move with WASD or the arrow keys.
+- Walk up to a station and press E.
+- Use the mouse or keyboard to build toys and choose wrapping.
+- Music starts after pressing Play; use Settings to toggle it.
+
+The current build uses canvas/CSS placeholder art and synthesized Web Audio tones.
+No third-party asset packs are included until their source and usage terms are
+verified.
+
 1. What we're building
 A Christmas-themed pixel-art browser game for a hackathon. It is our first hackathon, the team is two people, and both of us have little coding experience, so we rely on AI help. Please explain code in plain language, give small steps, and add comments.
 You play one of Santa's elves. In each level you read a kid's wishlist, build the toy(s), wrap the gift, and deliver it to Santa's sleigh as fast as you can. Faster means more points. Each level has a minimum score needed to pass.
@@ -123,14 +138,18 @@ What each station passes to onComplete:
 • Workshop: { toysMade: [ ... ] } (list of toy ids or descriptions that were built)
 • Wrapping: { wrapper: {...}, ribbon: {...}, matchesWishlist: true or false }
 P1's main.js stores these results in state.js. P2 never edits state.js.
-State shape (proposed):
+State shape:
 state = {
-  levelIndex: 0,
+  currentLevelIndex: 0,
+  stationResults: {},
   timerRunning: false,
   startTime: null,
   elapsedMs: 0,
-  gift: { accepted: false, toysMade: [], wrapper: null, ribbon: null, matchesWishlist: false },
-  musicOn: true
+  remainingMs: 0,
+  timerExpired: false,
+  deliveryResult: null,
+  levelResult: null,
+  musicOn: true,
 }
 Level shape in levels.js (proposed):
 {
@@ -141,8 +160,8 @@ Level shape in levels.js (proposed):
   timeTarget: 90,
   passScore: 600
 }
-Audio: audio.js exposes playSound('name'). Agreed sound names: click, grab, drop, snip, wrap, accept, deliver, success, error. P1 supplies the files. If P2 needs a new name, make an issue for P1.
-Hands (proposed API, P2-02 can refine): hands.js exports createHands(rootElement) that returns an object with setGrabbing(true or false) and destroy().
+Audio: audio.js exposes playSound('name'). Agreed sound names: click, grab, drop, snip, wrap, accept, deliver, success, error. The current effects and background melody are synthesized in the browser so the prototype does not rely on unverified third-party audio. If P2 needs a new name, make an issue for P1.
+Hands API: `hands.js` exports `mountHands(rootElement)`, which adds the table and cursor-following mitten and returns an object with `isGrabbing()` and `destroy()`.
 8. Assets
 • Free assets only: Kenney.nl (mostly CC0), itch.io (filter by free, search 'christmas pixel art free', 'winter tileset'), OpenGameArt.org (check each license).
 • Pick one pixel style and one tile size (16x16 is the most common) so everything looks consistent. Decide this in Issue 0.
@@ -199,10 +218,10 @@ P1-08. Level progression
 • What: Track the current level, load its config from levels.js, reset state between levels, and show an end-of-game screen after the last level.
 • Done when: the player can play through all levels in order, and Retry resets the level cleanly.
 P1-09. Audio system
-• Files: js/audio.js, assets/audio/
+• Files: js/audio.js, index.html
 • Depends on: P1-01
-• What: Background music, sound effects with playSound(name) using the agreed names, and an on/off toggle in the UI. Browsers block audio until the first click, so start music after the Start button.
-• Done when: music plays and toggles, and each sound name plays its effect.
+• What: Use Web Audio to synthesize background music and the agreed named sound effects, with a music on/off toggle. Start music after the Play button so browsers allow playback.
+• Done when: the music toggles and each sound name plays its effect without external audio files.
 P1-10. Source and integrate world assets
 • Files: assets/world/, assets/ui/, assets/*/CREDITS.md
 • Depends on: P1-02 (can happen earlier if blocked)

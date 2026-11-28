@@ -6,6 +6,7 @@
     <meta name="theme-color" content="#153d35">
     <title>Work as an Elf</title>
     <link rel="stylesheet" href="css/core.css">
+    <link rel="stylesheet" href="css/stations.css">
     <script type="module" src="js/main.js"></script>
   </head>
   <body>
@@ -16,6 +17,7 @@
         <nav class="menu-actions" aria-label="Main menu">
           <button class="button button-primary" id="start-button" type="button">Play</button>
           <button class="button button-secondary" id="options-button" type="button">Settings</button>
+        </nav>
       </section>
 
       <section class="screen options-screen" data-screen="options" aria-labelledby="options-title" hidden>
@@ -25,7 +27,15 @@
           <h2>Planned controls</h2>
           <p><strong>Move:</strong> Arrow keys or W, A, S, D</p>
           <p><strong>Use a station:</strong> E</p>
-          <p>Sound settings will be added with the game audio.</p>
+          <button
+            class="button button-secondary"
+            id="music-toggle-button"
+            type="button"
+            aria-pressed="true"
+          >
+            Music: On
+          </button>
+          <p>Music starts when you play. Sound effects are synthesized in the browser.</p>
         </div>
         <button class="button button-secondary" id="back-to-menu-button" type="button">
           Back to menu
