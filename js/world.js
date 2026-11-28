@@ -201,34 +201,193 @@ function drawSleighLabel(context, station) {
   context.fillText(label, x + width / 2, y - 11, width - 48);
 }
 
-function drawStation(context, station) {
-  const { x, y, width, height, label, color } = station;
+function drawStationSign(context, label, x, y, width, color) {
+  context.fillStyle = "#203f32";
+  context.fillRect(x - 2, y - 2, width + 4, 18);
+  context.fillStyle = color;
+  context.fillRect(x, y, width, 14);
+  context.fillStyle = "#fff2d6";
+  context.font = "bold 9px monospace";
+  context.textAlign = "center";
+  context.textBaseline = "middle";
+  context.fillText(label, x + width / 2, y + 7, width - 6);
+}
 
+function drawWishlistStation(context, station) {
+  const { x, y } = station;
+
+  context.fillStyle = "#183a2d";
+  context.fillRect(x + 12, y + 16, 156, 80);
+
+  context.fillStyle = "#50321e";
+  context.fillRect(x + 24, y + 72, 12, 22);
+  context.fillRect(x + 144, y + 72, 12, 22);
+  context.fillRect(x + 14, y + 8, 152, 72);
+  context.fillStyle = "#a87347";
+  context.fillRect(x + 18, y + 12, 144, 64);
+  context.fillStyle = "#d5aa68";
+  context.fillRect(x + 22, y + 16, 136, 56);
+
+  drawStationSign(context, station.label, x + 34, y + 20, 112, "#a33e36");
+
+  context.fillStyle = "#6b432c";
+  context.fillRect(x + 29, y + 39, 122, 29);
+  context.fillStyle = "#fff0cf";
+  context.fillRect(x + 33, y + 41, 114, 23);
+  context.fillStyle = "#b9a17c";
+  context.fillRect(x + 39, y + 46, 69, 3);
+  context.fillRect(x + 39, y + 53, 89, 3);
+  context.fillRect(x + 39, y + 60, 55, 2);
+
+  context.fillStyle = "#b6322c";
+  context.fillRect(x + 132, y + 48, 7, 7);
+  context.fillStyle = "#f0d275";
+  context.fillRect(x + 134, y + 50, 3, 3);
+  context.fillStyle = "#3e7543";
+  context.fillRect(x + 23, y + 23, 7, 4);
+  context.fillRect(x + 27, y + 19, 4, 7);
+  context.fillRect(x + 149, y + 23, 7, 4);
+  context.fillRect(x + 147, y + 19, 4, 7);
+  context.fillStyle = "#b6322c";
+  context.fillRect(x + 27, y + 24, 4, 4);
+  context.fillRect(x + 149, y + 24, 4, 4);
+
+  context.fillStyle = "#69432f";
+  context.fillRect(x + 18, y + 76, 144, 5);
+  context.fillStyle = "#d5aa68";
+  context.fillRect(x + 22, y + 77, 136, 2);
+}
+
+function drawWorkshopStation(context, station) {
+  const { x, y } = station;
+
+  context.fillStyle = "#183a2d";
+  context.fillRect(x + 10, y + 14, 160, 80);
+
+  context.fillStyle = "#50321e";
+  context.fillRect(x + 22, y + 68, 13, 26);
+  context.fillRect(x + 145, y + 68, 13, 26);
+  context.fillRect(x + 15, y + 8, 150, 69);
+  context.fillStyle = "#a87347";
+  context.fillRect(x + 19, y + 12, 142, 60);
+  context.fillStyle = "#6c422c";
+  context.fillRect(x + 24, y + 25, 132, 39);
+  context.fillStyle = "#347453";
+  context.fillRect(x + 28, y + 29, 124, 31);
+
+  drawStationSign(context, station.label, x + 47, y + 13, 86, "#a33e36");
+
+  context.fillStyle = "#28583e";
+  context.fillRect(x + 31, y + 31, 14, 4);
+  context.fillRect(x + 39, y + 35, 18, 3);
+  context.fillRect(x + 48, y + 31, 11, 4);
+  context.fillStyle = "#b6322c";
+  context.fillRect(x + 34, y + 31, 4, 4);
+  context.fillRect(x + 53, y + 32, 4, 4);
+  context.fillStyle = "#e5b24f";
+  context.fillRect(x + 31, y + 38, 6, 6);
+  context.fillRect(x + 48, y + 38, 6, 6);
+
+  context.fillStyle = "#382016";
+  context.fillRect(x + 68, y + 42, 43, 13);
+  context.fillRect(x + 75, y + 37, 25, 8);
+  context.fillStyle = "#b6322c";
+  context.fillRect(x + 71, y + 39, 30, 11);
+  context.fillStyle = "#e5b24f";
+  context.fillRect(x + 97, y + 41, 11, 8);
+  context.fillRect(x + 79, y + 34, 4, 7);
+  context.fillStyle = "#382016";
+  context.fillRect(x + 73, y + 51, 9, 8);
+  context.fillRect(x + 97, y + 51, 9, 8);
+  context.fillStyle = "#d5aa68";
+  context.fillRect(x + 75, y + 53, 5, 4);
+  context.fillRect(x + 99, y + 53, 5, 4);
+
+  context.fillStyle = "#754a31";
+  context.fillRect(x + 124, y + 39, 4, 19);
+  context.fillRect(x + 118, y + 36, 16, 5);
+  context.fillStyle = "#e5b24f";
+  context.fillRect(x + 120, y + 37, 11, 2);
+  context.fillStyle = "#fff0a0";
+  context.fillRect(x + 137, y + 32, 5, 5);
+  context.fillRect(x + 135, y + 34, 9, 2);
+
+  context.fillStyle = "#69432f";
+  context.fillRect(x + 18, y + 72, 144, 7);
+  context.fillStyle = "#d5aa68";
+  context.fillRect(x + 22, y + 73, 136, 2);
+}
+
+function drawWrappingStation(context, station) {
+  const { x, y } = station;
+
+  context.fillStyle = "#183a2d";
+  context.fillRect(x + 10, y + 14, 160, 80);
+
+  context.fillStyle = "#50321e";
+  context.fillRect(x + 23, y + 69, 13, 25);
+  context.fillRect(x + 144, y + 69, 13, 25);
+  context.fillRect(x + 13, y + 9, 154, 70);
+  context.fillStyle = "#a87347";
+  context.fillRect(x + 17, y + 13, 146, 61);
+  context.fillStyle = "#a33e36";
+  context.fillRect(x + 23, y + 20, 134, 45);
+  context.fillStyle = "#d94a3b";
+  context.fillRect(x + 27, y + 24, 126, 37);
+
+  context.fillStyle = "#fff0cf";
+  context.fillRect(x + 31, y + 30, 18, 30);
+  context.fillStyle = "#d5aa68";
+  context.fillRect(x + 29, y + 28, 22, 6);
+  context.fillRect(x + 29, y + 56, 22, 6);
+  context.fillStyle = "#3e7543";
+  context.fillRect(x + 34, y + 34, 3, 22);
+  context.fillRect(x + 41, y + 34, 3, 22);
+
+  context.fillStyle = "#382016";
+  context.fillRect(x + 69, y + 34, 38, 27);
+  context.fillStyle = "#e5b24f";
+  context.fillRect(x + 73, y + 38, 30, 19);
+  context.fillStyle = "#43834f";
+  context.fillRect(x + 76, y + 39, 24, 17);
+  context.fillStyle = "#fff0a0";
+  context.fillRect(x + 85, y + 39, 6, 17);
+  context.fillRect(x + 76, y + 45, 24, 5);
+  context.fillRect(x + 82, y + 33, 7, 7);
+  context.fillRect(x + 88, y + 33, 7, 7);
+  context.fillStyle = "#b6322c";
+  context.fillRect(x + 84, y + 35, 9, 6);
+
+  context.fillStyle = "#754a31";
+  context.fillRect(x + 121, y + 34, 4, 23);
+  context.fillRect(x + 113, y + 38, 20, 4);
+  context.fillStyle = "#d5aa68";
+  context.fillRect(x + 116, y + 39, 14, 2);
+  context.fillStyle = "#fff0cf";
+  context.fillRect(x + 117, y + 47, 13, 3);
+  context.fillStyle = "#382016";
+  context.fillRect(x + 115, y + 51, 5, 5);
+  context.fillRect(x + 127, y + 51, 5, 5);
+
+  context.fillStyle = "#69432f";
+  context.fillRect(x + 18, y + 73, 144, 8);
+  context.fillStyle = "#d5aa68";
+  context.fillRect(x + 22, y + 74, 136, 2);
+  drawStationSign(context, station.label, x + 49, y + 72, 82, "#347453");
+}
+
+function drawStation(context, station) {
   if (station.id === "sleigh") {
     drawSleighStation(context, station);
     return;
   }
-
-  context.fillStyle = "#203f32";
-  context.fillRect(x + 5, y + 7, width, height);
-
-  context.fillStyle = "#69432f";
-  context.fillRect(x, y, width, height - 10);
-  context.fillStyle = "#a87347";
-  context.fillRect(x + 4, y + 4, width - 8, height - 18);
-
-  context.fillStyle = color;
-  context.fillRect(x + 10, y + 10, width - 20, 30);
-
-  context.fillStyle = "#fff2d6";
-  context.font = "bold 14px monospace";
-  context.textAlign = "center";
-  context.textBaseline = "middle";
-  context.fillText(label, x + width / 2, y + 25, width - 24);
-
-  context.fillStyle = "#754a31";
-  context.fillRect(x + 22, y + 52, width - 44, 5);
-  context.fillRect(x + 32, y + 66, width - 64, 5);
+  if (station.id === "wishlist") {
+    drawWishlistStation(context, station);
+  } else if (station.id === "workshop") {
+    drawWorkshopStation(context, station);
+  } else if (station.id === "wrapping") {
+    drawWrappingStation(context, station);
+  }
 }
 
 function drawWorld(context) {
