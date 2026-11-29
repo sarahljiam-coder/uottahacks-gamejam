@@ -1,4 +1,4 @@
-import { renderResults, showScreen } from "./screens.js";
+import { renderResults, renderWinScreen, showScreen } from "./screens.js";
 import { state, storeStationResult } from "./state.js";
 import { startStation as startWishlist } from "./stations/wishlist.js";
 import { startStation as startWorkshop } from "./stations/workshop.js";
@@ -21,6 +21,7 @@ const backToMenuButton = document.querySelector("#back-to-menu-button");
 const musicToggleButton = document.querySelector("#music-toggle-button");
 const retryLevelButton = document.querySelector("#retry-level-button");
 const nextLevelButton = document.querySelector("#next-level-button");
+const winMenuButton = document.querySelector("#win-menu-button");
 const exitGameButton = document.querySelector("#exit-game-button");
 const exitDialog = document.querySelector("#exit-dialog");
 const cancelExitButton = document.querySelector("#cancel-exit-button");
@@ -83,6 +84,11 @@ function finishLevel(elapsedMs, timedOut = false) {
   closeStationView();
   worldSession?.pause();
   playSound(scoreResult.passed ? "success" : "error");
+  if (scoreResult.passed && state.currentLevelIndex === PLAYABLE_LEVELS.length - 1) {
+    renderWinScreen();
+    return;
+  }
+
   renderResults({
     levelId: currentLevelConfig.id,
     time: formatTime(elapsedMs),
@@ -267,6 +273,12 @@ function startNextLevel() {
   state.currentLevelIndex += 1;
   startLevel();
 }
+
+winMenuButton.addEventListener("click", () => {
+  stopWorld();
+  showScreen("start");
+  startButton.focus();
+});
 
 startButton.addEventListener("click", startNewGame);
 optionsButton.addEventListener("click", () => showScreen("options"));

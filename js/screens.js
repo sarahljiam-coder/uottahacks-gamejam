@@ -24,15 +24,11 @@ export function showScreen(screenName) {
 }
 
 export function renderResults({ levelId, time, score, passed, timedOut, isLastLevel }) {
-  resultsTitle.textContent = passed && isLastLevel
-    ? "Game complete!"
-    : `Level ${levelId} ${passed ? "passed!" : "failed"}`;
+  resultsTitle.textContent = `Level ${levelId} ${passed ? "passed!" : "failed"}`;
   resultsTitle.classList.toggle("results-title--passed", passed);
   resultsTitle.classList.toggle("results-title--failed", !passed);
   resultsMessage.textContent = timedOut
     ? "Time ran out before you delivered the gift."
-    : passed && isLastLevel
-      ? "You completed all available levels. Great work!"
     : passed
       ? "Great work! Santa received the correct gift."
       : "Your score did not reach the passing score. Try again!";
@@ -40,4 +36,9 @@ export function renderResults({ levelId, time, score, passed, timedOut, isLastLe
   resultsScore.textContent = score;
   nextLevelButton.hidden = !passed || isLastLevel;
   showScreen("results");
+}
+
+export function renderWinScreen() {
+  showScreen("win");
+  document.querySelector("#win-menu-button").focus();
 }

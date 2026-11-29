@@ -72,7 +72,8 @@ button {
 
 .start-screen,
 .options-screen,
-.results-screen {
+.results-screen,
+.win-screen {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -109,7 +110,8 @@ h1 {
 }
 
 .start-screen > p:not(.eyebrow),
-.results-screen > p:not(.eyebrow) {
+.results-screen > p:not(.eyebrow),
+.win-screen > p:not(.eyebrow) {
   max-width: 32rem;
   margin: 20px 0 28px;
   color: #d5e5d7;
